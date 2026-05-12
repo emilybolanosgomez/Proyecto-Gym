@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Clientes - GymApp</title>
+
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"></div>
+        <h2>GymApp</h2>
+      </div>
+
+      <span class="sidebar-section">Principal</span>
+
+      <a href="./dashboard.html" class="active">
+        <span class="nav-icon"></span>
+        Dashboard
+      </a>
+
+      <a href="./clientes.html">
+        <span class="nav-icon"></span>
+        Clientes
+      </a>
+
+      <a href="./entrenadores.html">
+        <span class="nav-icon"></span>
+        Entrenadores
+      </a>
+
+      <span class="sidebar-section">Gestión</span>
+
+      <a href="./membresias.html">
+        <span class="nav-icon"></span>
+        Membresías
+      </a>
+
+      <a href="./rutinas.html">
+        <span class="nav-icon"></span>
+        Rutinas
+      </a>
+
+      <a href="./asistencias.html">
+        <span class="nav-icon"></span>
+        Asistencias
+      </a>
+
+      <a href="./pagos.html">
+        <span class="nav-icon"></span>
+        Pagos
+      </a>
+
+      <a href="./progreso.html">
+        <span class="nav-icon"></span>
+        Progreso
+      </a>
+
+      
+
+      <div class="sidebar-logout">
+        <button onclick="logout()">
+          <span></span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </nav>
+
+
+    <div class="content">
+
+      <div class="topbar">
+
+        <h1>Gestión de Clientes</h1>
+
+        <button id="logoutBtn">
+          Cerrar sesión
+        </button>
+
+      </div>
+
+
+      <!-- FORMULARIO -->
+      <div class="card">
+
+        <h2>Agregar Cliente</h2>
+
+        <form id="clientForm">
+
+          <input type="text" id="nombre" placeholder="Nombre" required>
+
+          <input type="text" id="apellido1" placeholder="Primer apellido" required>
+
+          <input type="email" id="email" placeholder="Correo" required>
+
+          <input type="text" id="telefono" placeholder="Teléfono">
+
+          <input type="text" id="cedula" placeholder="Cédula" required>
+
+          <input type="password" id="clave" placeholder="Contraseña" required>
+
+          <button type="submit">
+            Guardar Cliente
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- TABLA -->
+      <div class="card">
+
+        <h2>Lista de Clientes</h2>
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Acciones</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="clientsTable">
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="../js/clientes.js"></script>
+
+</body>
+</html>

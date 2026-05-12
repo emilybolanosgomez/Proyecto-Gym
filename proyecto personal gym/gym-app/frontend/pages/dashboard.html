@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — GymApp</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon"></div>
+        <h2>GymApp</h2>
+      </div>
+
+      <span class="sidebar-section">Principal</span>
+
+      <a href="./dashboard.html" class="active">
+        <span class="nav-icon"></span>
+        Dashboard
+      </a>
+
+      <a href="./clientes.html">
+        <span class="nav-icon"></span>
+        Clientes
+      </a>
+
+      <a href="./entrenadores.html">
+        <span class="nav-icon"></span>
+        Entrenadores
+      </a>
+
+      <span class="sidebar-section">Gestión</span>
+
+      <a href="./membresias.html">
+        <span class="nav-icon"></span>
+        Membresías
+      </a>
+
+      <a href="./rutinas.html">
+        <span class="nav-icon"></span>
+        Rutinas
+      </a>
+
+      <a href="./asistencias.html">
+        <span class="nav-icon"></span>
+        Asistencias
+      </a>
+
+      <a href="./pagos.html">
+        <span class="nav-icon"></span>
+        Pagos
+      </a>
+
+      <a href="./progreso.html">
+        <span class="nav-icon"></span>
+        Progreso
+      </a>
+
+      
+
+      <div class="sidebar-logout">
+        <button onclick="logout()">
+          <span></span>
+          Cerrar sesión
+        </button>
+      </div>
+
+    </nav>
+
+    <!-- CONTENT -->
+    <main class="content">
+
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div class="topbar-left">
+          <h1>Dashboard</h1>
+          <p id="fecha-hoy">Cargando fecha...</p>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-ghost" onclick="logout()">Cerrar sesión</button>
+          <div class="avatar" title="Mi cuenta">AD</div>
+        </div>
+      </div>
+
+      <!-- WELCOME -->
+      <div class="welcome-banner">
+        <div class="welcome-icon"></div>
+        <div>
+          <h2 id="welcome">Cargando...</h2>
+          <p>Bienvenida al sistema de administración del gimnasio.</p>
+        </div>
+      </div>
+
+      <!-- STAT CARDS -->
+      <div class="cards">
+
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <h3>Clientes</h3>
+            <div class="stat-icon orange"></div>
+          </div>
+          <p>120</p>
+          <div class="stat-sub">+8 este mes</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <h3>Ingresos</h3>
+            <div class="stat-icon green"></div>
+          </div>
+          <p>$2,400</p>
+          <div class="stat-sub">+12% vs mes anterior</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <h3>Rutinas</h3>
+            <div class="stat-icon blue"></div>
+          </div>
+          <p>45</p>
+          <div class="stat-sub">3 nuevas esta semana</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-card-top">
+            <h3>Asistencias</h3>
+            <div class="stat-icon red"></div>
+          </div>
+          <p>87</p>
+          <div class="stat-sub">Hoy</div>
+        </div>
+
+      </div>
+
+      <!-- ACTIVIDAD RECIENTE -->
+      <div class="card">
+        <div class="card-header">
+          <h2>Actividad Reciente</h2>
+          <button class="btn-secondary btn-sm">Ver todo</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Acción</th>
+                <th>Membresía</th>
+                <th>Estado</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong style="color:var(--text-primary)">María López</strong></td>
+                <td>Renovó membresía</td>
+                <td>Plan Premium</td>
+                <td><span class="badge activa">Activa</span></td>
+                <td>Hoy, 9:14 am</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text-primary)">Carlos Méndez</strong></td>
+                <td>Primera visita</td>
+                <td>Plan Básico</td>
+                <td><span class="badge activa">Activa</span></td>
+                <td>Hoy, 8:45 am</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text-primary)">Ana Torres</strong></td>
+                <td>Membresía vencida</td>
+                <td>Plan Mensual</td>
+                <td><span class="badge vencida">Vencida</span></td>
+                <td>Ayer</td>
+              </tr>
+              <tr>
+                <td><strong style="color:var(--text-primary)">Luis Ramírez</strong></td>
+                <td>Canceló plan</td>
+                <td>Plan Anual</td>
+                <td><span class="badge cancelada">Cancelada</span></td>
+                <td>Hace 2 días</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script>
+    const opciones = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+    document.getElementById('fecha-hoy').textContent =
+      new Date().toLocaleDateString('es-CR', opciones);
+  </script>
+
+</body>
+</html>

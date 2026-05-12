@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Panel — GymApp</title>
+  <link rel="stylesheet" href="../css/cliente-dashboard.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <h1>
+    <span class="logo-icon"></span>
+    GymApp
+  </h1>
+  <div class="topbar-right">
+    <button onclick="logout()">Cerrar sesión</button>
+    <div class="avatar" id="avatarIniciales">--</div>
+  </div>
+</header>
+
+<!-- WELCOME -->
+<section class="welcome">
+  <h2>Hola, <span id="nombreUsuario">cargando...</span></h2>
+  <p id="emailUsuario"></p>
+</section>
+
+<!-- GRID -->
+<main class="grid">
+
+  <!-- RUTINAS -->
+  <div class="card">
+    <h3>
+      <span class="card-icon icon-orange"></span>
+      Mis Rutinas
+    </h3>
+    <ul id="rutinas">
+      <li class="empty-state">Cargando rutinas...</li>
+    </ul>
+  </div>
+
+  <!-- EJERCICIOS -->
+  <div class="card">
+    <h3>
+      <span class="card-icon icon-blue"></span>
+      Ejercicios de Rutina
+    </h3>
+    <ul id="ejercicios">
+      <li class="empty-state">Selecciona una rutina para ver sus ejercicios</li>
+    </ul>
+  </div>
+
+  <!-- ASISTENCIAS -->
+  <div class="card">
+    <h3>
+      <span class="card-icon icon-green"></span>
+      Asistencias
+    </h3>
+    <div class="stat-row" id="asistencias">
+      <div class="empty-state">Cargando...</div>
+    </div>
+  </div>
+
+  <!-- PAGOS -->
+  <div class="card">
+    <h3>
+      <span class="card-icon icon-purple"></span>
+      Pagos
+    </h3>
+    <div class="stat-row" id="pagos">
+      <div class="empty-state">Cargando...</div>
+    </div>
+  </div>
+
+  <!-- PROGRESO -->
+  <div class="card">
+    <h3>
+      <span class="card-icon icon-red"></span>
+      Progreso
+    </h3>
+    <div class="progress-wrap" id="progreso">
+      <div class="empty-state">Cargando...</div>
+    </div>
+  </div>
+
+</main>
+
+<script src="../js/cliente-dashboard.js"></script>
+
+</body>
+</html>
